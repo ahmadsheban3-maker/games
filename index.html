@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>ModGames | MOD GAMES</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0b0f1a; color: white; scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .hero-gradient { background: radial-gradient(circle at top right, #1e40af, transparent), radial-gradient(circle at bottom left, #4c1d95, transparent); }
+        .discord-color { background-color: #5865F2; }
+        .star-active { color: #fbbf24; }
+        .star-inactive { color: #334155; }
+        .game-card:hover { transform: translateY(-8px); border-color: rgba(59, 130, 246, 0.4); }
+        .modal-bg { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-50 glass px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-800 tracking-tighter text-blue-500 font-black italic">MOD<span class="text-white">GAMES</span></div>
+        <div class="hidden md:flex space-x-8 font-medium">
+            <a href="/home" class="nav-link hover:text-blue-400 transition">Home</a>
+            <a href="/games" class="nav-link hover:text-blue-400 transition">Games</a>
+            <a href="/reviews" class="nav-link hover:text-blue-400 transition">Reviews</a>
+        </div>
+        <a href="https://discord.gg/U6fY8WXwpz" target="_blank" class="discord-color hover:opacity-90 px-5 py-2 rounded-full text-sm font-bold transition flex items-center gap-2">
+            <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 11.721 11.721 0 0 0-.617-1.25.077.077 0 0 0-.079-.037 19.736 19.736 0 0 0-4.885 1.515.069.069 0 0 0-.032.027C.533 9.048-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.862-1.297 1.187-1.995a.076.076 0 0 0-.041-.105 13.116 13.116 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            Discord
+        </a>
+    </nav>
+
+    <section id="home" class="hero-gradient min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20">
+        <h1 class="text-6xl md:text-8xl font-800 mb-6 leading-none tracking-tighter">Mod Unlocked <br><span class="text-blue-500">Games.</span></h1>
+        <p class="text-gray-400 text-lg max-w-2xl mb-10">Premium Android Games</p>
+        <a href="#games" class="bg-blue-600 px-10 py-4 rounded-2xl font-bold hover:bg-blue-500 transition shadow-xl shadow-blue-600/20">Browse Library</a>
+    </section>
+
+    <section id="games" class="py-24 px-6 max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold mb-12 flex items-center gap-4">
+            <span class="w-12 h-1 bg-blue-600 inline-block"></span> Trending Now
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="game-grid"></div>
+    </section>
+
+    <div id="download-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 modal-bg">
+        <div class="glass max-w-md w-full p-8 rounded-[2rem] border border-white/20 text-center">
+            <h3 id="modal-game-name" class="text-3xl font-bold mb-2">Game Name</h3>
+            <p id="modal-game-size" class="text-gray-400 mb-6 font-medium">Size: 0GB</p>
+            <div class="space-y-4">
+                <button onclick="executeDownload('Android')" class="w-full bg-green-600 py-4 rounded-xl font-bold hover:bg-green-500 transition">Download APK (Android)</button>
+                <button onclick="executeDownload('iOS')" class="w-full bg-blue-600 py-4 rounded-xl font-bold hover:bg-blue-500 transition">Download IPA (iOS)</button>
+            </div>
+            <button onclick="closeModal()" class="mt-6 text-gray-500 hover:text-white text-sm font-bold uppercase tracking-widest">Cancel</button>
+        </div>
+    </div>
+
+    <section id="reviews" class="py-24 px-6 max-w-5xl mx-auto">
+        <div class="glass rounded-[3rem] p-8 md:p-16 border border-white/10">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-4xl font-black mb-4">Player <span class="text-blue-500">Feedback</span></h2>
+                    <div class="flex gap-4 mb-6">
+                        <button onclick="renderReviews('active')" class="text-sm font-bold text-blue-400 underline" id="btn-active">Active</button>
+                        <button onclick="renderReviews('deleted')" class="text-sm font-bold text-gray-500" id="btn-trash">Trash Bin</button>
+                    </div>
+                    <div class="space-y-4 max-h-[500px] overflow-y-auto pr-2" id="review-list"></div>
+                </div>
+
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 h-fit">
+                    <h3 class="text-xl font-bold mb-6">Write a Review</h3>
+                    <div class="flex gap-2 mb-4" id="star-input"></div>
+                    <input type="text" id="rev-name" placeholder="Name" class="w-full bg-black/40 border border-white/10 rounded-xl p-3 mb-4 outline-none focus:border-blue-500">
+                    <textarea id="rev-text" placeholder="Your thoughts..." class="w-full bg-black/40 border border-white/10 rounded-xl p-3 mb-6 h-32 outline-none focus:border-blue-500"></textarea>
+                    <button onclick="addReview()" class="w-full bg-white text-black py-4 rounded-xl font-bold hover:bg-blue-500 hover:text-white transition">Post Comment</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center border-t border-white/5">
+        <div class="discord-color inline-flex p-6 rounded-[2.5rem] mb-8 shadow-2xl shadow-blue-500/20">
+            <svg width="60" height="60" fill="white" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 11.721 11.721 0 0 0-.617-1.25.077.077 0 0 0-.079-.037 19.736 19.736 0 0 0-4.885 1.515.069.069 0 0 0-.032.027C.533 9.048-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.862-1.297 1.187-1.995a.076.076 0 0 0-.041-.105 13.116 13.116 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+        </div>
+        <h2 class="text-4xl font-bold mb-4">Discord</h2>
+        <p class="text-gray-400 mb-10 max-w-md mx-auto">Join Discord Server For Chat And Games</p>
+        <a href="https://discord.com/invite/U6fY8WXwpz" target="_blank" class="discord-color px-12 py-5 rounded-2xl font-black text-xl hover:scale-105 transition shadow-xl shadow-blue-500/40 inline-block">JOIN DISCORD</a>
+    </section>
+
+    <script>
+        const games = [
+            { id: 1, name: "Minecraft", size: "698MB", platform: "Android", rating: 4.4, img: "https://npr.brightspotcdn.com/dims4/default/0dd96c7/2147483647/strip/true/crop/767x403+0+0/resize/1200x630!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F6e%2Feb%2F691bd47d4a4bb887573c0bdb4c9a%2Fminecraft-cover-wide.png", apk: "https://drive.google.com/uc?export=download&id=1Oyz6rHb-EPKQhyGzXleCBFtXjazyLh9b" },
+            { id: 2, name: "Gta San Andreas", size: "2.5GB", platform: "Android", rating: 4.4, img: "https://sm.ign.com/t/ign_me/cover/g/grand-theft-auto-san-andreas/grand-theft-auto-san-andreas_c4x9.600.jpg", apk: "https://drive.google.com/uc?export=download&id=1hfjE5Ow41gkoKD0p8FsqB2kzdOVed8kG" },
+            { id: 3, name: "Clash Royale", size: "1.0GB", platform: "Android", rating: 4.5, img: "https://play-lh.googleusercontent.com/gnSC6s8-6Tjc4uhvDW7nfrSJxpbhllzYhgX8y374N1LYvWBStn2YhozS9XXaz1T_Pi2q=w240-h480-rw", apk: "https://drive.google.com/uc?export=download&id=1LuOnKQ9qrB2HNr_NFhq5XlO8DP1A403q" },
+            { id: 4, name: "Devices Tycoon", size: "72.7MB", platform: "Android", rating: 5.0, img: "https://img.utdstc.com/icon/daf/384/daf3846ff8e3a2db8d0207145eb591de7d62179c568f1f01a99ea3f530c34a89:200", apk: "https://drive.google.com/uc?export=download&id=1CRHBwzcAGnX1pxdf-iA4hFbGNUyFGIYq" },
+            { id: 5, name: "Call Of Duty ", size: "2.4GB", platform: "Android", rating: 4.6, img: "https://cdn.moogold.com/2022/03/call-of-duty-mobile-logo.jpg", apk: "https://drive.google.com/uc?export=download&id=1kGZwU4ud5pVDPcYCk4ID5dG3VYD4flnd" },
+            { id: 6, name: "Apex Racer", size: "230MB", platform: "Android", rating: 4.8, img: "https://play-lh.googleusercontent.com/wipYmxO5T0c9r0Rzzr9BS_QA_Fts8rIRL1CRN5DcyFsZKbr_gG-HgRYyhTKSWXPx_II", apk: "https://drive.google.com/uc?export=download&id=1-1OdLjO-HCOhiMT6D9dRNeiAaRm-Ap_W" },
+            { id: 7, name: "FR Legends", size: "147MB", platform: "Android", rating: 4.2, img: "https://an1.com/uploads/posts/2023-11/1700047733_fr-legends.png", apk: "https://drive.google.com/uc?export=download&id=1weFsbqelbQSug-ixVbOurKd0quA3_JSt" },
+            { id: 8, name: "Zombie Tsunami", size: "92MB", platform: "Android", rating: 4.4, img: "https://an1.com/uploads/posts/2016-06/1466601204_converted_file_c2a9ba57.jpg", apk: "https://drive.google.com/uc?export=download&id=1gGDp6VQXSrL6bH_CkzDUJxxLVFNpWW5Q" }
+        ];
+
+        let selectedGame = null;
+
+        // --- RENDER GAMES ---
+        const grid = document.getElementById('game-grid');
+        grid.innerHTML = games.map(g => `
+            <div class="glass rounded-[2rem] overflow-hidden transition-all duration-300 game-card">
+                <div class="h-40 bg-gray-900 relative">
+                    <img src="${g.img}" class="w-full h-full object-cover opacity-60">
+                    <span class="absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full ${
+                        g.platform === 'Android' ? 'bg-green-500/20 text-green-400' :
+                        g.platform === 'iOS' ? 'bg-blue-500/20 text-blue-400' :
+                        'bg-purple-500/20 text-purple-400'
+                    }">
+                        ${g.platform.toUpperCase()}
+                    </span>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-lg">${g.name}</h3>
+                        <span class="text-yellow-400 text-sm">★ ${g.rating}</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-4">${g.size}</p>
+                    <button onclick="openDownloadModal(${g.id})" class="w-full bg-white/5 hover:bg-blue-600 py-3 rounded-xl font-bold text-sm transition-colors">
+                        Download
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+        // --- MODAL LOGIC ---
+        function openDownloadModal(id) {
+            selectedGame = games.find(g => g.id === id);
+            document.getElementById('modal-game-name').innerText = selectedGame.name;
+            document.getElementById('modal-game-size').innerText = "Size: " + selectedGame.size;
+            document.getElementById('download-modal').classList.remove('hidden');
+
+            document.querySelector("button[onclick=\"executeDownload('Android')\"]").style.display = selectedGame.apk ? "block" : "none";
+            document.querySelector("button[onclick=\"executeDownload('iOS')\"]").style.display = selectedGame.ios ? "block" : "none";
+        }
+
+        function closeModal() {
+            document.getElementById('download-modal').classList.add('hidden');
+        }
+
+        function executeDownload(platform) {
+            if(!selectedGame) return;
+            let url = platform === "Android" ? selectedGame.apk : selectedGame.ios;
+            if(!url){
+                alert("Download not available for this platform");
+                return;
+            }
+            window.open(url, "_blank");
+            closeModal();
+        }
+
+        // ================= REVIEWS =================
+        let userRating = 0;
+        const starContainer = document.getElementById('star-input');
+
+        for(let i=1; i<=5; i++) {
+            const star = document.createElement('button');
+            star.innerHTML = '★';
+            star.className = 'text-3xl star-inactive transition hover:scale-125';
+            star.onclick = () => {
+                userRating = i;
+                document.querySelectorAll('#star-input button').forEach((s, idx) => {
+                    s.className = idx < i ? 'text-3xl star-active' : 'text-3xl star-inactive';
+                });
+            };
+            starContainer.appendChild(star);
+        }
+
+        function addReview() {
+            const name = document.getElementById('rev-name').value;
+            const text = document.getElementById('rev-text').value;
+            if(!name || !text || userRating === 0) return alert("Please fill all fields!");
+
+            const newReview = { id: Date.now(), name, text, rating: userRating, deleted: false };
+            let saved = JSON.parse(localStorage.getItem('reviews')) || [];
+            saved.unshift(newReview);
+            localStorage.setItem('reviews', JSON.stringify(saved));
+
+            document.getElementById('rev-name').value = '';
+            document.getElementById('rev-text').value = '';
+            userRating = 0;
+            renderReviews('active');
+        }
+
+        function toggleDelete(id) {
+            let saved = JSON.parse(localStorage.getItem('reviews')) || [];
+            saved = saved.map(r => r.id === id ? {...r, deleted: !r.deleted} : r);
+            localStorage.setItem('reviews', JSON.stringify(saved));
+            renderReviews();
+        }
+
+        function renderReviews(view = 'active') {
+            const list = document.getElementById('review-list');
+            const saved = JSON.parse(localStorage.getItem('reviews')) || [];
+
+            document.getElementById('btn-active').className = view === 'active' ? 'text-sm font-bold text-blue-400 underline' : 'text-sm font-bold text-gray-500';
+            document.getElementById('btn-trash').className = view === 'deleted' ? 'text-sm font-bold text-blue-400 underline' : 'text-sm font-bold text-gray-500';
+
+            const filtered = saved.filter(r => view === 'active' ? !r.deleted : r.deleted);
+
+            list.innerHTML = filtered.length > 0 ? filtered.map(r => `
+                <div class="p-5 bg-white/5 rounded-2xl border border-white/5 group relative">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-bold text-blue-400">${r.name}</span>
+                        <span class="text-yellow-500">${'★'.repeat(r.rating)}</span>
+                    </div>
+                    <p class="text-gray-400 text-sm italic">"${r.text}"</p>
+                    <button onclick="toggleDelete(${r.id})" class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold uppercase tracking-widest ${r.deleted ? 'text-green-500' : 'text-red-500'}">
+                        ${r.deleted ? '[Restore]' : '[Delete]'}
+                    </button>
+                </div>
+            `).join('') : `<p class="text-center text-gray-600 py-10 italic">No reviews found in this section.</p>`;
+        }
+
+        renderReviews();
+
+        // --- URL AND SCROLL LOGIC ---
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const href = this.getAttribute('href');
+                const targetId = href.replace('/', '');
+                const element = document.getElementById(targetId);
+                
+                if (element) {
+                    window.history.pushState(null, '', href);
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.onpopstate = function() {
+            const path = window.location.pathname.replace('/', '');
+            const element = document.getElementById(path || 'home');
+            if (element) element.scrollIntoView({ behavior: 'smooth' });
+        };
+    </script>
+</body>
+</html>
